@@ -2,7 +2,7 @@ import streamlit as st
 from groq import Groq
 
 st.set_page_config("MaeAI Content Generator", layout="wide")
-st.title("📢 PragyanAI – Content Generator")
+st.title("📢 MaeAI Content Generator")
 
 client = Groq(api_key=st.secrets["GROQ_API_KEY"])
 
@@ -11,6 +11,23 @@ col1, col2 = st.columns(2)
 with col1:
     product = st.text_input("Product")
     audience = st.text_input("Audience")
+    uploaded_image = st.file_uploader(
+        "Upload Product Image",
+        type=["png", "jpg", "jpeg"]
+    )
+
+    # Store image so it persists after button click
+    if uploaded_image is not None:
+        st.session_state.uploaded_image = uploaded_image
+
+    # Display image
+    if "uploaded_image" in st.session_state:
+        st.image(
+            st.session_state.uploaded_image,
+            caption="Uploaded Image",
+            use_column_width=True
+        )
+
 
     if st.button("Generate Content"):
         prompt = f"Write marketing content for {product} targeting {audience}."
